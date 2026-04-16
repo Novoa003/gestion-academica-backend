@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:15
+    container_name: prueba_db
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build: .
+    container_name: prueba_backend
+    depends_on:
+      - db
+    env_file:
+      - .env
+    environment:
+      DB_URI: jdbc:postgresql://db:5432/${POSTGRES_DB}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_DRIVER: org.postgresql.Driver
+    ports:
+      - "${APP_PORT}:8080"
+
+volumes:
+  pgdata:

@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: backend
+
+  datasource:
+    url: ${DB_URI:jdbc:postgresql://localhost:5432/backend_db}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:des1}
+    driver-class-name: ${DB_DRIVER:org.postgresql.Driver}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: true
